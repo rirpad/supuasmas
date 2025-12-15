@@ -1,0 +1,279 @@
+
+:root{
+  --header-h:64px;
+  --nav-h:54px;
+  --transition:300ms;
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; font-family:"Segoe UI",sans-serif; }
+
+/* HEADER */
+.header{
+  position:fixed;
+  top:0; left:0; right:0;
+  height:var(--header-h);
+  background:#0d6efd;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  z-index:9000;
+  padding:0 20px;
+  box-shadow:0 2px 6px rgba(0,0,0,.2);
+}
+.logo{
+  font-size:20px;
+  font-weight:700;
+  margin:0;
+}
+
+/* Toggle button */
+.nav-toggle{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+  color:white;
+  user-select:none;
+  transition: transform 0.3s ease;
+}
+ 
+/* NAV desktop */
+nav#topnav{
+  position:fixed;
+  left:0; right:0;
+  top:var(--header-h);
+  height:var(--nav-h);
+  display:flex;
+  align-items:center;
+  justify-content:center; /* default: tengah */
+  z-index:9050;
+  background:rgba(13,110,253,0);
+  transition: top var(--transition), background var(--transition), justify-content var(--transition);
+}
+
+nav#topnav.nav-up{
+  top:2px;
+  justify-content:flex-end; /* === RATA KANAN SAAT MASUK HEADER === */
+}
+
+#topnav ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  gap:10px;
+  transition: margin var(--transition);
+}
+
+#topnav.nav-up ul{
+  margin-left:120px;
+}
+
+#topnav ul li a{
+  color:black;
+  text-decoration:none;
+  padding:5px 10px;
+  font-size:20px;
+  font-weight:bold;
+  transition: color var(--transition), background var(--transition);
+}
+
+#topnav ul li a:hover{
+  background:rgba(255,255,255,.12);
+  border-radius:4px;
+}
+
+#topnav.nav-up ul li a{
+  color:white;
+}
+
+
+.spacer{
+  height:calc(var(--header-h));
+}
+
+main{
+  padding:50px;
+  min-height:1040px;
+  background:linear-gradient(#f7f9ff,#e1e8ff);
+}
+
+.tagline {
+    font-family: cursive;
+    font-size: 20px;
+    margin: -10px 0 0 70px;
+    transform: rotate(-6deg);
+     
+    letter-spacing: -.01em;
+    transition: .2s;
+    
+}
+.img-shadow {
+    width: 150vw;                 /* Responsif mengikuti lebar layar */
+    max-width: 110px;            /* Batas maksimal agar tidak terlalu besar */
+    height: auto;                /* Proporsional */
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,1));/0=kiri/kanan, 4px=atas/bawah, 6px=tingkat blur,rgba(0,0,0,1) → Warna bayangan: hitam dengan transparansi 100%.*/
+    object-fit: contain;
+} 
+@-webkit-keyframes spinner {
+from {-webkit-transform: rotateY(0deg);}
+to {-webkit-transform: rotateY(-360deg);}}
+
+@-ms-keyframes spinner {
+from {-ms-transform: rotateY(0deg);}
+to {-ms-transform: rotateY(-360deg);}}
+
+@-o-keyframes spinner {
+from {-o-transform: rotateY(0deg);}
+to {-o-transform: rotateY(-360deg);}}
+
+@keyframes spinner {
+from {transform: rotateY(0deg);}
+to {transform: rotateY(-360deg);}}
+
+@-moz-keyframes spinner {
+from {-moz-transform: rotateY(0deg);}
+to {-moz-transform: rotateY(-360deg);}}
+
+
+#spinner, #spinner p {
+text-align: center;
+color: #fff;
+-webkit-animation-name: spinner;
+-webkit-animation-timing-function: linear;
+-webkit-animation-iteration-count: infinite;
+-webkit-animation-duration: 6s;
+
+-moz-animation-name: spinner;
+-moz-animation-timing-function: linear;
+-moz-animation-iteration-count: infinite;
+-moz-animation-duration: 6s;
+
+animation-name: spinner;
+animation-timing-function: linear;
+animation-iteration-count: infinite;
+animation-duration: 6s;
+
+-webkit-transform-style: preserve-3d;
+-moz-transform-style: preserve-3d;
+-ms-transform-style: preserve-3d;
+transform-style: preserve-3d;}
+
+#spinner:hover {
+-webkit-animation-play-state: paused;
+-moz-animation-play-state: paused;
+animation-play-state: paused;} 
+
+.img2{
+	position:absolute;
+	top:15%;
+	left:80%;
+} 
+.hover-merah {
+    transition: all 0.3s ease;
+    color: white;
+	text-decoration:none;
+}
+
+.hover-merah:hover {
+    background-color: red !important;
+    color: white !important;
+	border-radius: 4px;
+	padding: 0px 0px;   /* opsional supaya enak dilihat */
+} 
+ 
+
+/* =======================
+   RESPONSIVE MOBILE
+======================== */
+@media screen and (max-width:768px){
+  .nav-toggle{
+    display:block;
+  }
+  .nav-close{
+    display:none;
+  }
+
+  nav#topnav.active .nav-close{
+    display:block;
+    position:absolute;
+    top:10px;
+    right:10px;
+    font-size:26px;
+    color:white;
+    cursor:pointer;
+    z-index:9600;
+    padding:4px 10px;
+  }
+
+  nav#topnav.active .nav-close:hover{
+    opacity:0.7;
+  }  
+  /* Overlay semi-transparan */
+  body.menu-open::before{
+    content:"";
+    position:fixed;
+    top:var(--header-h);
+    left:0;
+    width:100%;
+    height:calc(100vh - var(--header-h));
+    background:rgba(0,0,0,0.3);
+    z-index:9400;
+    opacity:1;
+    transition: opacity 0.35s ease;
+  }
+
+  /* Nav mobile tetap di bawah header, tulisan naik ke atas */
+  nav#topnav{
+    position:fixed;
+    top:var(--header-h);
+    left:-260px;
+    width:250px;
+    height:calc(100vh - var(--header-h));
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    padding-top:0;
+    background:rgba(13,110,253,1);
+    box-shadow:2px 0 12px rgba(0,0,0,.25);
+    z-index:9500;
+    transition:left 0.35s ease;
+  }
+
+  nav#topnav.active{
+    left:0;
+  }
+
+  #topnav ul{
+    flex-direction:column;
+    width:100%;
+    gap:0;
+    margin-top:0;
+  }
+
+  #topnav ul li a{
+    width:100%;
+    padding:0px 6px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+    color:white;
+    transition: background 0.3s ease;
+  }
+
+  /* Abaikan efek nav-up di mobile */
+  #topnav.nav-up{
+    top:var(--header-h) !important;
+    background:rgba(13,110,253,1) !important;
+  }
+
+  #topnav.nav-up ul{
+    margin-left:0;
+  }
+  #topnav.nav-up ul li a{
+    color:white;
+  }
+}
+ /* SEMBUNYIKAN X DI DESKTOP */
+.nav-close{
+  display:none;
+}
+

@@ -1,0 +1,76 @@
+.keyboard-box3 {
+	position: relative;
+	width: 200px;
+	height: 150px;
+	transform-style: preserve-3d;
+	cursor: pointer;
+	 
+}
+.keyboard-box3::before {
+	content:'';
+	position: absolute;
+	color: #fff;
+	font-size: 6em;
+	font-weight: bold;
+	font-style: italic;
+	top: 30px;
+	left: 50%;
+	transform: translate(-50%,0);
+	opacity: 0;
+	transition: 0.5s;
+}
+
+.keyboard-box3:hover::before {
+ 
+	opacity: 0.2;
+}
+
+.keyboard-box3::after {
+	content:'';
+	position: absolute;
+	color: #fff;
+	font-size: 4.3em;
+	font-weight: bold;
+	font-style: italic;
+	top: 350px;
+	left: 50%;
+	transform: translate(-50%,0);
+	opacity: 0;
+	transition: 0.5s;
+}
+
+.keyboard-box3:hover::after {
+	 
+	opacity: 0.2;
+}
+
+.keyboard-name3 {
+	position: absolute;
+	top: 0;
+	width: 100%;
+	color: white;
+	text-align: center;
+	line-height:20px; 
+	font-size: 20px;
+	font-weight: bold;
+	opacity: 0;
+	transform: translate3d(0,0,50px);
+	transition: 0.5s;
+}
+
+.keyboard-box3:hover .keyboard-name3 {
+	top: 20px;
+	opacity: 1;
+}
+.keyboard-img3 {
+	position: absolute;
+	top: 20%;
+	left: 50%;
+	transform: translate3d(-50%,-20%,80px);
+	max-width: 100px;
+	transition: 0.5s;
+	z-index: 10;
+}
+.keyboard-box3:hover .keyboard-img3{
+	transform: translate3d(-50%, 20%,200px) rotate(5deg) scale(1.5);
+}
